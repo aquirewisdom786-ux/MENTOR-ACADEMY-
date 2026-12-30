@@ -1,0 +1,6 @@
+{
+  "name": "Mentor Academy",
+  "description": "Digital Learning Management System and educational portal for Mentor Academy with courses, teaching methodology, online admissions, and role-based Student, Teacher, and Admin dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

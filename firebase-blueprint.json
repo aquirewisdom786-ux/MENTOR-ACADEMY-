@@ -1,0 +1,348 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator role marker document keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the admin." },
+        "email": { "type": "string", "description": "Admin email address." },
+        "assignedBy": { "type": "string", "description": "UID of admin who granted role." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "email", "assignedBy", "createdAt", "updatedAt"]
+    },
+    "TeacherRecord": {
+      "title": "TeacherRecord",
+      "description": "Trusted teacher role marker document keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the teacher." },
+        "email": { "type": "string", "description": "Teacher email address." },
+        "displayName": { "type": "string", "description": "Teacher full name." },
+        "assignedBy": { "type": "string", "description": "UID of admin who granted role." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "email", "displayName", "assignedBy", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile and role metadata. PII restricted to owner and admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["STUDENT", "TEACHER", "ADMIN"] },
+        "active": { "type": "boolean" },
+        "phone": { "type": "string" },
+        "educationLevel": { "type": "string" },
+        "guardianContact": { "type": "string" },
+        "address": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "role", "active", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Academic course offered by Mentor Academy.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "code": { "type": "string" },
+        "category": { "type": "string" },
+        "summary": { "type": "string" },
+        "description": { "type": "string" },
+        "topics": { "type": "array" },
+        "level": { "type": "string" },
+        "durationLabel": { "type": "string" },
+        "published": { "type": "boolean" },
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "code", "category", "summary", "description", "topics", "level", "durationLabel", "published", "teacherId", "teacherName", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CourseEnrollment": {
+      "title": "CourseEnrollment",
+      "description": "Student enrollment record linking student to a course.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentEmail": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED", "DROPPED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "studentEmail", "courseId", "courseTitle", "teacherId", "status", "createdAt", "updatedAt"]
+    },
+    "TeacherCourse": {
+      "title": "TeacherCourse",
+      "description": "Assignment of a teacher to a specific course.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "assignedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "teacherName", "courseId", "courseTitle", "assignedBy", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Structured course lesson with topic, reading content, and optional video link.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "description": { "type": "string" },
+        "content": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "teacherId", "title", "topic", "description", "content", "orderIndex", "published", "createdAt", "updatedAt"]
+    },
+    "LessonResource": {
+      "title": "LessonResource",
+      "description": "Downloadable notes, worksheets, PDFs, or reference links attached to a lesson.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "title": { "type": "string" },
+        "resourceType": { "type": "string", "enum": ["PDF", "WORKSHEET", "VIDEO", "LINK"] },
+        "url": { "type": "string" },
+        "notes": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lessonId", "courseId", "teacherId", "title", "resourceType", "url", "notes", "published", "createdAt", "updatedAt"]
+    },
+    "LessonCompletion": {
+      "title": "LessonCompletion",
+      "description": "Tracks whether a student has completed a specific lesson.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "courseId", "lessonId", "completed", "createdAt", "updatedAt"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Coursework assignment created by a teacher or administrator.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "title": { "type": "string" },
+        "instructions": { "type": "string" },
+        "dueDateText": { "type": "string" },
+        "maxMarks": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "courseTitle", "teacherId", "title", "instructions", "dueDateText", "maxMarks", "published", "createdAt", "updatedAt"]
+    },
+    "AssignmentSubmission": {
+      "title": "AssignmentSubmission",
+      "description": "Student submission and teacher grading record for an assignment.",
+      "type": "object",
+      "properties": {
+        "assignmentId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "contentText": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "attachmentUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUBMITTED", "GRADED"] },
+        "marks": { "type": "integer" },
+        "feedback": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assignmentId", "courseId", "studentId", "studentName", "teacherId", "contentText", "status", "createdAt", "updatedAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Online objective assessment (MCQ / True-False).",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "showExplanations": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "questionCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "courseTitle", "teacherId", "title", "description", "durationMinutes", "showExplanations", "published", "questionCount", "createdAt", "updatedAt"]
+    },
+    "QuizQuestion": {
+      "title": "QuizQuestion",
+      "description": "Question belonging to a quiz with options, answer index, and explanation.",
+      "type": "object",
+      "properties": {
+        "quizId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "prompt": { "type": "string" },
+        "questionType": { "type": "string", "enum": ["MCQ", "TRUE_FALSE"] },
+        "options": { "type": "array" },
+        "correctOptionIndex": { "type": "integer" },
+        "explanation": { "type": "string" },
+        "points": { "type": "integer" },
+        "orderIndex": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quizId", "courseId", "teacherId", "prompt", "questionType", "options", "correctOptionIndex", "explanation", "points", "orderIndex", "published", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Recorded student attempt and auto-graded score for a quiz.",
+      "type": "object",
+      "properties": {
+        "quizId": { "type": "string" },
+        "quizTitle": { "type": "string" },
+        "courseId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "selectedIndices": { "type": "array" },
+        "score": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "percentage": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quizId", "quizTitle", "courseId", "studentId", "studentName", "teacherId", "selectedIndices", "score", "totalPoints", "percentage", "createdAt", "updatedAt"]
+    },
+    "Admission": {
+      "title": "Admission",
+      "description": "Online admission application with unique reference number and review status.",
+      "type": "object",
+      "properties": {
+        "referenceNumber": { "type": "string" },
+        "applicantUserId": { "type": "string" },
+        "studentFullName": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "dateOfBirth": { "type": "string" },
+        "gender": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "guardianContact": { "type": "string" },
+        "educationLevel": { "type": "string" },
+        "selectedCourseId": { "type": "string" },
+        "selectedCourseTitle": { "type": "string" },
+        "previousEducation": { "type": "string" },
+        "address": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceNumber", "applicantUserId", "studentFullName", "fatherName", "dateOfBirth", "gender", "contactNumber", "guardianContact", "educationLevel", "selectedCourseId", "selectedCourseTitle", "previousEducation", "address", "status", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Academy-wide announcement published by administration.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "audience": { "type": "string", "enum": ["ALL", "STUDENTS", "TEACHERS"] },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "audience", "authorId", "authorName", "published", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Targeted notification for a specific user.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string", "enum": ["ASSIGNMENT", "LESSON", "QUIZ", "FEEDBACK", "ANNOUNCEMENT", "ADMISSION"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "title", "message", "category", "read", "createdAt", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Contact inquiry submitted from the Contact Us page.",
+      "type": "object",
+      "properties": {
+        "senderUserId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["NEW", "REVIEWED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUserId", "name", "email", "subject", "message", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Admin role registry" },
+    "/teachers/{userId}": { "schema": { "$ref": "#/entities/TeacherRecord" }, "description": "Teacher role registry" },
+    "/profiles/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profiles (PII protected)" },
+    "/courses/{courseId}": { "schema": { "$ref": "#/entities/Course" }, "description": "Academy courses catalog" },
+    "/course_enrollments/{enrollmentId}": { "schema": { "$ref": "#/entities/CourseEnrollment" }, "description": "Student course enrollments" },
+    "/teacher_courses/{assignmentId}": { "schema": { "$ref": "#/entities/TeacherCourse" }, "description": "Teacher course assignments" },
+    "/lessons/{lessonId}": { "schema": { "$ref": "#/entities/Lesson" }, "description": "Course lessons" },
+    "/lesson_resources/{resourceId}": { "schema": { "$ref": "#/entities/LessonResource" }, "description": "Lesson PDF/video/worksheet materials" },
+    "/lesson_completions/{completionId}": { "schema": { "$ref": "#/entities/LessonCompletion" }, "description": "Student lesson completion status" },
+    "/assignments/{assignmentId}": { "schema": { "$ref": "#/entities/Assignment" }, "description": "Coursework assignments" },
+    "/assignment_submissions/{submissionId}": { "schema": { "$ref": "#/entities/AssignmentSubmission" }, "description": "Student assignment submissions and grades" },
+    "/quizzes/{quizId}": { "schema": { "$ref": "#/entities/Quiz" }, "description": "Online quizzes" },
+    "/quiz_questions/{questionId}": { "schema": { "$ref": "#/entities/QuizQuestion" }, "description": "Questions for quizzes" },
+    "/quiz_attempts/{attemptId}": { "schema": { "$ref": "#/entities/QuizAttempt" }, "description": "Student quiz attempts and scores" },
+    "/admissions/{admissionId}": { "schema": { "$ref": "#/entities/Admission" }, "description": "Online admission applications" },
+    "/announcements/{announcementId}": { "schema": { "$ref": "#/entities/Announcement" }, "description": "Academy announcements" },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "User notifications" },
+    "/inquiries/{inquiryId}": { "schema": { "$ref": "#/entities/Inquiry" }, "description": "Contact form inquiries" }
+  }
+}
